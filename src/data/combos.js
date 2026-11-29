@@ -45,7 +45,7 @@ export const COMBOS = [
     estrella: false,
     descripcion:
       "Vino Moscatel Convier (750 ml) acompañado de la caja Galletas Rizadas Merry Christmas. Elegancia para la cena navideña.",
-    incluye: ["1 Convier Vino Moscatel 750 ml", "1 Galletas Rizadas 200 g"],
+    incluye: ["1 Convier Vino Moscatel 750 ml", "15 Galletas Rizadas 200 g"],
     imagen: "/products/brindis-dorado.jpg",
     alcohol: "7%",
     precioAntes: 29000, // 22.000 + 7.000
