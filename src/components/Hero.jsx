@@ -26,7 +26,7 @@ export default function Hero() {
           )}
 
           <h1 className="font-display text-5xl leading-tight text-white drop-shadow-lg sm:text-6xl md:text-7xl">
-            Anchetas <span className="texto-dorado">Navideñas</span>
+            Combos <span className="texto-dorado">Navideños</span>
           </h1>
 
           <p className="mt-3 font-titulo text-2xl text-navidad-dorado-claro sm:text-3xl">
