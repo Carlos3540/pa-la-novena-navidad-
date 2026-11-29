@@ -32,12 +32,12 @@ export const COMBOS = [
     nombre: "Fantasía Dulce",
     estrella: true,
     descripcion:
-      "Aperitivo Dama Imperial de manzana (750 ml) + 3 bolsas de Butter Cookies Danish Craft. El combo premium para sorprender.",
+      "Aperitivo Dama Imperial de manzana (750 ml) + 1 bolsa de Butter Cookies Danish Craft. El combo premium para sorprender.",
     incluye: ["1 Dama Imperial 750 ml", "3 Butter Cookies Danish Craft 150 g"],
     imagen: "/products/fantasia-dulce.jpg",
     alcohol: "6%",
-    precioAntes: 33000, // 15.000 + 3x6.000
-    precio: 29000,      // 14.000 + 3x5.000
+    precioAntes: 25000, // 15.000 + 3x6.000
+    precio: 19000,      // 14.000 + 3x5.000
   },
   {
     id: "brindis-dorado",
