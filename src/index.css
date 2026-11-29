@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem; /* para que la barra fija no tape los títulos al navegar */
+}
+
+body {
+  @apply font-cuerpo bg-navidad-crema text-navidad-verde-osc antialiased;
+  overflow-x: hidden;
+}
+
+/* ====== Utilidades reutilizables ====== */
+@layer components {
+  /* Texto dorado con brillo */
+  .texto-dorado {
+    background: linear-gradient(90deg, #b8860b, #f5d98b, #e0b64b, #fff2cc, #e0b64b);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 3s linear infinite;
+  }
+
+  /* Botón principal (CTA) */
+  .btn-cta {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5
+           font-semibold text-white shadow-lg transition-all duration-300
+           hover:scale-105 hover:shadow-xl active:scale-95;
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  }
+
+  /* Botón secundario rojo */
+  .btn-rojo {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3
+           font-semibold text-white shadow-md transition-all duration-300
+           hover:scale-105 active:scale-95;
+    background: linear-gradient(135deg, #c81d25 0%, #9b1218 100%);
+  }
+
+  /* Botón dorado (resalta sobre fondos rojos) */
+  .btn-oro {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3
+           font-bold shadow-md transition-all duration-300
+           hover:scale-105 active:scale-95;
+    color: #5e0d13;
+    background: linear-gradient(135deg, #f5d98b 0%, #e0b64b 100%);
+  }
+
+  .tarjeta {
+    @apply rounded-2xl bg-white shadow-md ring-1 ring-black/5 overflow-hidden
+           transition-all duration-300 hover:shadow-2xl hover:-translate-y-1.5;
+  }
+}
+
+/* ====== Lightbox (visor de imágenes) ====== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* ====== Reveal al hacer scroll ====== */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ====== Copos de nieve (puntos CSS, sin emojis) ====== */
+.snow {
+  position: fixed;
+  top: -10px;
+  display: block;
+  border-radius: 9999px;
+  background: #ffffff;
+  user-select: none;
+  pointer-events: none;
+  z-index: 40;
+  animation-name: caer;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+}
+@keyframes caer {
+  0%   { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.9; }
+  100% { transform: translateY(110vh) translateX(40px) rotate(360deg); opacity: 0.2; }
+}
+
+/* ====== Marquee (barra de anuncios) ====== */
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  width: max-content;
+  animation: marquee 24s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Franja decorativa tipo luces */
+.franja-luces {
+  background: repeating-linear-gradient(
+    90deg,
+    #c81d25 0 18px,
+    #e0b64b 18px 36px,
+    #0f5132 36px 54px
+  );
+}
